@@ -38,52 +38,6 @@
 #' \code{\link{geolines}}, \code{\link{geosymbols}}, \code{\link{geogrid}},
 #' \code{\link{geopar}}, \code{\link{geocontour.fill}},
 #' \code{\link{geolocator}}, \code{\link{geocontour}}.
-#' @examples
-#' geoplot()
-#' deg <- data.frame(lon = rnorm(10,-27,1.3),lat = rnorm(10,65,0.6))
-#' z <- letters[1:10]
-#' geotext(deg,z=z)    # plot text at points deg$lat,deg$lon
-#'        
-#'        geotext(deg$lat,deg$lon,z,csi=0.06) # Same, size of text 0.06".
-#'  
-#'  x <- deg
-#'  names(x) <- c('y','x')
-#'  x$z <- z
-#'        geotext(x$x,x$y,x$z,aftertext="km",pretext="distance")
-#'        # If geopar$projection="none"
-#'        
-#'        geotext(x$x,x$y,z=x$z,aftertext=" km",pretext="distance",angle = 90) 
-#'        # Same text written vertically.
-#' 
-#' 
-#'        ###############################################################
-#'        #  Example                                                    #
-#'        ###############################################################
-#' 
-#'        lon <- rnorm(10,-27,1.3)
-#'        lat <- rnorm(10,65,0.6)
-#'        # Make a normal dist. random set of 10 points.
-#' 
-#'        geoplot(lat=lat,lon=lon,grid=FALSE,xlim=c(-22,-30),ylim=c(63,67))
-#'        # Plot the random data points.
-#'        
-#'        geopolygon(island,col=115,exterior=TRUE)
-#'        geolines(island)
-#'        # Color Iceland. Use litir(number) to see colour scheme. 
-#'        # Sharpen lines around Iceland.
-#' 
-#'        num <- 1:10
-#'        lab <- paste("Nr.",num,sep="")
-#'        # Make string vector with "Nr.1".."Nr.10" for geotext.
-#' 
-#'        geopoints(lat,lon,pch="*",col=5)
-#'        # Redraw the data in a new color the * mark at points.
-#' 
-#'        geotext(lon=lon,lat=lat,z=lab,col=155)
-#'        # With geotext we put one element from lab at each data point.
-#'        title(main="10 Random Data Point")
-#'        # Add title
-#' 
 #' @export geotext
 geotext <-
 function(lat, lon = 0, z, cex = 0.7, adj = 0.5, col = 1, digits = 0, pretext
